@@ -16,6 +16,10 @@ public class DatabaseManager {
     public void connect() throws SQLException {
         String type = plugin.getConfig().getString("storage.type", "sqlite").toLowerCase(Locale.ROOT);
         if ("mysql".equals(type)) {
+            try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+            } catch (ClassNotFoundException ignored) {
+            }
             String host = plugin.getConfig().getString("storage.mysql.host", "127.0.0.1");
             int port = plugin.getConfig().getInt("storage.mysql.port", 3306);
             String db = plugin.getConfig().getString("storage.mysql.database", "novarisban");
@@ -24,6 +28,10 @@ public class DatabaseManager {
             String url = "jdbc:mysql://" + host + ":" + port + "/" + db + "?useSSL=false&autoReconnect=true";
             connection = DriverManager.getConnection(url, user, pass);
         } else {
+            try {
+                Class.forName("org.sqlite.JDBC");
+            } catch (ClassNotFoundException ignored) {
+            }
             if (!plugin.getDataFolder().exists()) {
                 //noinspection ResultOfMethodIgnored
                 plugin.getDataFolder().mkdirs();
@@ -197,7 +205,12 @@ public class DatabaseManager {
 
     public void close() {
         if (connection != null) {
-            try { connection.close(); } catch (SQLException ignored) {}
+            try {
+                connection.close();
+            } catch (SQLException ignored) {
+            } finally {
+                connection = null;
+            }
         }
     }
 }
