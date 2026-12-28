@@ -1,0 +1,52 @@
+name: NovarisBan
+version: 1.0.0
+main: com.novaris.bans.NovarisBanPlugin
+api-version: '1.21'
+author: Novaris Craft
+description: LiteBans tarzi ceza sistemi
+
+commands:
+  ban:
+    description: Oyuncuyu yasaklar
+    usage: /ban <oyuncu> [sure] [sebep]
+    permission: novarisban.ban
+  unban:
+    description: Oyuncunun yasagini kaldirir
+    usage: /unban <oyuncu>
+    permission: novarisban.unban
+  mute:
+    description: Oyuncuyu susturur
+    usage: /mute <oyuncu> [sure] [sebep]
+    permission: novarisban.mute
+  unmute:
+    description: Oyuncunun susturmasini kaldirir
+    usage: /unmute <oyuncu>
+    permission: novarisban.unmute
+  banip:
+    description: IP yasagi atar
+    usage: /banip <oyuncu|ip> [sure] [sebep]
+    permission: novarisban.banip
+  unbanip:
+    description: IP yasagini kaldirir
+    usage: /unbanip <oyuncu|ip>
+    permission: novarisban.unbanip
+  muteip:
+    description: IP susturmasi atar
+    usage: /muteip <oyuncu|ip> [sure] [sebep]
+    permission: novarisban.muteip
+  unmuteip:
+    description: IP susturmasini kaldirir
+    usage: /unmuteip <oyuncu|ip>
+    permission: novarisban.unmuteip
+  dupeip:
+    description: Ayni IP ile giren hesaplari listeler
+    usage: /dupeip <oyuncu>
+    permission: novarisban.dupeip
+  checkban:
+    description: Ban durumunu kontrol eder
+    usage: /checkban <oyuncu|ip>
+    permission: novarisban.checkban
+  checkmute:
+    description: Mute durumunu kontrol eder
+    usage: /checkmute <oyuncu|ip>
+    permission: novarisban.checkmute
