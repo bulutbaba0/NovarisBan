@@ -43,7 +43,10 @@ public class NovarisBanPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        if (db != null) db.close();
+        if (db != null) {
+            db.close();
+            db = null;
+        }
     }
 
     public DatabaseManager getDb() {
